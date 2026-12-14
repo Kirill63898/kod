@@ -1,0 +1,106 @@
+/*Message message1 = Welcome.Print;
+Message message2 = new Hello().Display;
+message1();
+message2();
+
+
+
+delegate void Message();
+class Welcome
+{
+    public static void Print() => Console.WriteLine("Welcome");
+}
+class Hello()
+{
+    public void Display() => Console.WriteLine("Hello");
+
+}*/
+/*Operation operation = Sum;
+int result = operation(3, 8);
+Console.WriteLine(result);
+operation = Mul;
+result = operation(3, 8);
+Console.WriteLine(result);
+int Mul(int x, int y) => x * y;
+int Sum(int x, int y) => x + y;
+delegate int Operation(int x, int y);*/
+/*delegate void Message();
+class Program
+{
+    static void Main()
+    {
+        Message mes;
+        mes = Hello;
+        mes();
+        void Hello() => Console.WriteLine("Hello");
+    }
+}
+*/
+/*Message message = Hello;
+message += HowAreYou;
+message();
+void Hello() => Console.WriteLine("Hello");
+void HowAreYou() => Console.WriteLine("How are you");
+delegate void Message();*/
+/*Message mes = Hello;
+mes.Invoke();
+Operation op = Sum;
+Console.WriteLine(op.Invoke(3, 5));
+int Sum(int x, int y) => x + y;
+void Hello() => Console.WriteLine("Hello");
+delegate int Operation(int x, int y);
+delegate void Message();*/
+
+/*void Perimetr (in int w, in int b, out decimal width, out decimal height)
+{
+    width = w * b;
+    height = b;
+    Console.WriteLine(width);
+    Console.WriteLine(height);
+}
+int w = 10;
+int b = 5;
+Perimetr(w, b, out decimal width, out decimal height);
+
+*/
+/*PrintHandler print = message => Console.WriteLine(message);
+print("hello");
+delegate void PrintHandler(string message);
+*/
+/*Operation sum = (int x, int y) => x + y;
+int res = sum(4, 5);
+Console.WriteLine(res);
+
+Operation operation = (x, y) => x * y;
+Console.WriteLine(operation(6, 5));
+Operation substract = (int x, int y) =>
+{
+    if (x > y)
+    {
+        return x - y;
+    }
+    else
+    {
+        return y - x;
+    }
+};
+delegate int Operation(int x, int y);
+*/
+int[] integers = { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+int result1 = Sum(integers, x => x > 5);
+Console.WriteLine(result1);
+int result2 = Sum(integers, x => x % 2 == 0);
+Console.WriteLine(result2);
+int Sum(int[] integers, IsEqual func)
+{
+    int result = 0;
+    foreach(int i in integers)
+    {
+        if (func(i))
+        {
+            result += i;
+        }
+    }
+    return result;
+}
+delegate bool IsEqual(int x);
